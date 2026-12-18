@@ -1,0 +1,19 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title Сценарии дежурного оператора
+
+actor "Дежурный оператор" as Operator
+rectangle "Платформа управления задачами" {
+  usecase "UC-01. Запустить инстанс" as UC01
+  usecase "UC-02. Разобрать сбой по логам" as UC02
+  usecase "UC-03. Посмотреть сводную статистику" as UC03
+}
+actor "Среда исполнения задач" as Runtime <<system>>
+
+Operator -- UC01
+Operator -- UC02
+Operator -- UC03
+UC01 -- Runtime
+
+@enduml

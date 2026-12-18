@@ -1,0 +1,147 @@
+[
+  {
+    "id": "STAT-01",
+    "uc": "UC-03",
+    "kind": "normal",
+    "input": {
+      "period": "shift-A",
+      "metric": "demo_total",
+      "rows": [
+        {"period":"shift-A","value":12}
+      ]
+    },
+    "expected": {"period":"shift-A","state":"available","total":12}
+  },
+  {
+    "id": "STAT-02",
+    "uc": "UC-03",
+    "kind": "normal",
+    "input": {
+      "period": "shift-A",
+      "metric": "demo_total",
+      "rows": [
+        {"period":"shift-A","value":4},
+        {"period":"shift-A","value":6}
+      ]
+    },
+    "expected": {"period":"shift-A","state":"available","total":10}
+  },
+  {
+    "id": "STAT-03",
+    "uc": "UC-03",
+    "kind": "normal",
+    "input": {
+      "period": "shift-A",
+      "metric": "demo_total",
+      "rows": [
+        {"period":"shift-A","value":2},
+        {"period":"shift-A","value":7},
+        {"period":"shift-A","value":9}
+      ]
+    },
+    "expected": {"period":"shift-A","state":"available","total":18}
+  },
+  {
+    "id": "STAT-04",
+    "uc": "UC-03",
+    "kind": "normal",
+    "input": {
+      "period": "shift-A",
+      "metric": "demo_total",
+      "rows": [
+        {"period":"shift-A","value":12},
+        {"period":"shift-A","value":-4}
+      ]
+    },
+    "expected": {"period":"shift-A","state":"available","total":8}
+  },
+  {
+    "id": "STAT-05",
+    "uc": "UC-03",
+    "kind": "normal",
+    "input": {
+      "period": "shift-B",
+      "metric": "demo_total",
+      "rows": [
+        {"period":"shift-B","value":5},
+        {"period":"shift-B","value":8},
+        {"period":"shift-B","value":2}
+      ]
+    },
+    "expected": {"period":"shift-B","state":"available","total":15}
+  },
+  {
+    "id": "STAT-06",
+    "uc": "UC-03",
+    "kind": "normal",
+    "input": {
+      "period": "shift-C",
+      "metric": "demo_total",
+      "rows": [
+        {"period":"shift-C","value":1},
+        {"period":"shift-C","value":2},
+        {"period":"shift-C","value":3},
+        {"period":"shift-C","value":7}
+      ]
+    },
+    "expected": {"period":"shift-C","state":"available","total":13}
+  },
+  {
+    "id": "STAT-07",
+    "uc": "UC-03",
+    "kind": "edge",
+    "input": {
+      "period": "shift-A",
+      "metric": "demo_total",
+      "rows": [
+        {"period":"shift-A","value":4},
+        {"period":"shift-A","value":-4}
+      ]
+    },
+    "expected": {"period":"shift-A","state":"available","total":0}
+  },
+  {
+    "id": "STAT-08",
+    "uc": "UC-03",
+    "kind": "edge",
+    "input": {
+      "period": "shift-A",
+      "metric": "demo_total",
+      "rows": [
+        {"period":"shift-A","value":-6},
+        {"period":"shift-A","value":2}
+      ]
+    },
+    "expected": {"period":"shift-A","state":"available","total":-4}
+  },
+  {
+    "id": "STAT-09",
+    "uc": "UC-03",
+    "kind": "edge",
+    "input": {
+      "period": "shift-B",
+      "metric": "demo_total",
+      "rows": [
+        {"period":"shift-A","value":7},
+        {"period":"shift-A","value":3}
+      ]
+    },
+    "expected": {"period":"shift-B","state":"no_data","total":null}
+  },
+  {
+    "id": "STAT-10",
+    "uc": "UC-03",
+    "kind": "edge",
+    "input": {
+      "period": "shift-A",
+      "metric": "demo_total",
+      "rows": [
+        {"period":"shift-B","value":100},
+        {"period":"shift-A","value":5},
+        {"period":"shift-C","value":7},
+        {"period":"shift-A","value":2}
+      ]
+    },
+    "expected": {"period":"shift-A","state":"available","total":7}
+  }
+]

@@ -1,0 +1,36 @@
+@startuml
+!include <C4/C4_Container>
+
+title C4 Container — панель управления задачами
+LAYOUT_TOP_DOWN()
+
+Person(operator, "Дежурный оператор", "Работает с задачами и сводными показателями")
+System_Ext(task_runtime, "Среда исполнения задач", "Выполняет запущенные задачи")
+
+System_Boundary(task_platform, "Платформа управления задачами") {
+  Container(gateway, "Шлюз", "NGINX", "Принимает запросы оператора и направляет их нужному сервису")
+  Container(ui, "Веб-интерфейс", "Веб-приложение", "Показывает задачи, состояния и сводные показатели")
+  Container(platform, "API платформы", "HTTP API", "Управляет жизненным циклом задач")
+  ContainerDb(postgres, "Операционная БД", "PostgreSQL", "Хранит каталог, экземпляры и записи запусков")
+  ContainerDb(valkey, "Хранилище в памяти", "Valkey", "Хранит оперативно используемые данные платформы")
+  Container(dashboard_api, "API метрик", "HTTP API", "Отдаёт сводные показатели для интерфейса")
+  Container(dashboard_collector, "Сборщик метрик", "Фоновый сервис", "Собирает и сохраняет данные для сводных показателей")
+  ContainerDb(dashboard_db, "БД метрик", "PostgreSQL", "Хранит данные для показателей")
+}
+
+Rel(operator, gateway, "Открывает панель и отправляет запросы", "HTTPS")
+Rel(gateway, ui, "Получает файлы интерфейса", "HTTP")
+Rel(gateway, platform, "Передаёт запросы управления задачами", "HTTP")
+Rel(gateway, dashboard_api, "Передаёт запросы сводных показателей", "HTTP")
+Rel(platform, postgres, "Читает и сохраняет записи задач", "SQL")
+Rel(platform, valkey, "Читает и записывает оперативные данные", "Протокол Valkey")
+Rel(platform, task_runtime, "Управляет запусками и получает состояния", "Системный API")
+Rel(dashboard_api, dashboard_db, "Читает и обслуживает данные метрик", "SQL")
+Rel(dashboard_collector, dashboard_db, "Записывает собранные данные", "SQL")
+Rel_U(dashboard_collector, platform, "Получает настройки", "HTTP")
+
+Lay_R(ui, dashboard_api)
+Lay_R(dashboard_api, platform)
+Lay_D(dashboard_api, dashboard_collector)
+
+@enduml

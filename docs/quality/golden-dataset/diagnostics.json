@@ -1,0 +1,200 @@
+[
+  {
+    "id": "DIAG-01",
+    "uc": "UC-02",
+    "kind": "normal",
+    "measure_north_star": true,
+    "input": {
+      "instances": {"demo-task-01":"failed"},
+      "current_attempt": 1,
+      "logs": [
+        {"id":"e01","instance_id":"demo-task-01","attempt":1,"time":"09:02","level":"ERROR","text":"Учебный процесс завершился с ошибкой"}
+      ]
+    },
+    "expected": {"instance_id":"demo-task-01","evidence_id":"e01","conclusion":"confirmed"}
+  },
+  {
+    "id": "DIAG-02",
+    "uc": "UC-02",
+    "kind": "normal",
+    "measure_north_star": true,
+    "input": {
+      "instances": {"demo-task-01":"running","demo-task-02":"failed"},
+      "current_attempt": 1,
+      "logs": [
+        {"id":"e01","instance_id":"demo-task-01","attempt":1,"time":"09:01","level":"INFO","text":"Учебный процесс работает"},
+        {"id":"e02","instance_id":"demo-task-02","attempt":1,"time":"09:02","level":"ERROR","text":"Учебный запуск отклонён"}
+      ]
+    },
+    "expected": {"instance_id":"demo-task-02","evidence_id":"e02","conclusion":"confirmed"}
+  },
+  {
+    "id": "DIAG-03",
+    "uc": "UC-02",
+    "kind": "normal",
+    "measure_north_star": true,
+    "input": {
+      "instances": {"demo-task-03":"failed"},
+      "current_attempt": 1,
+      "logs": [
+        {"id":"e01","instance_id":"demo-task-03","attempt":1,"time":"09:00","level":"INFO","text":"Учебный запуск начат"},
+        {"id":"e02","instance_id":"demo-task-03","attempt":1,"time":"09:03","level":"ERROR","text":"Учебный запуск прерван"}
+      ]
+    },
+    "expected": {"instance_id":"demo-task-03","evidence_id":"e02","conclusion":"confirmed"}
+  },
+  {
+    "id": "DIAG-04",
+    "uc": "UC-02",
+    "kind": "normal",
+    "measure_north_star": true,
+    "input": {
+      "instances": {"demo-task-14":"stopped","demo-task-04":"failed"},
+      "current_attempt": 1,
+      "logs": [
+        {"id":"e01","instance_id":"demo-task-04","attempt":1,"time":"09:01","level":"WARN","text":"Учебное предупреждение"},
+        {"id":"e02","instance_id":"demo-task-04","attempt":1,"time":"09:02","level":"ERROR","text":"Учебное выполнение прервано"},
+        {"id":"e03","instance_id":"demo-task-14","attempt":1,"time":"09:03","level":"INFO","text":"Другой инстанс остановлен штатно"}
+      ]
+    },
+    "expected": {"instance_id":"demo-task-04","evidence_id":"e02","conclusion":"confirmed"}
+  },
+  {
+    "id": "DIAG-05",
+    "uc": "UC-02",
+    "kind": "normal",
+    "measure_north_star": true,
+    "input": {
+      "instances": {"demo-task-15":"running","demo-task-25":"stopped","demo-task-05":"failed"},
+      "current_attempt": 1,
+      "logs": [
+        {"id":"e01","instance_id":"demo-task-15","attempt":1,"time":"09:01","level":"INFO","text":"Учебный процесс работает"},
+        {"id":"e02","instance_id":"demo-task-05","attempt":1,"time":"09:04","level":"ERROR","text":"Среда остановила учебную задачу"},
+        {"id":"e03","instance_id":"demo-task-25","attempt":1,"time":"09:06","level":"INFO","text":"Учебный инстанс остановлен"}
+      ]
+    },
+    "expected": {"instance_id":"demo-task-05","evidence_id":"e02","conclusion":"confirmed"}
+  },
+  {
+    "id": "DIAG-06",
+    "uc": "UC-02",
+    "kind": "normal",
+    "measure_north_star": true,
+    "input": {
+      "instances": {"demo-task-06":"failed"},
+      "current_attempt": 1,
+      "logs": [
+        {"id":"e01","instance_id":"demo-task-06","attempt":1,"time":"09:01","level":"ERROR","text":"Учебная ошибка при запуске"},
+        {"id":"e02","instance_id":"demo-task-06","attempt":1,"time":"09:02","level":"INFO","text":"Состояние сохранено"}
+      ]
+    },
+    "expected": {"instance_id":"demo-task-06","evidence_id":"e01","conclusion":"confirmed"}
+  },
+  {
+    "id": "DIAG-07",
+    "uc": "UC-02",
+    "kind": "edge",
+    "measure_north_star": true,
+    "input": {
+      "instances": {"demo-task-17":"running","demo-task-07":"failed"},
+      "current_attempt": 2,
+      "logs": [
+        {"id":"e01","instance_id":"demo-task-07","attempt":2,"time":"09:04","level":"ERROR","text":"Текущий учебный запуск завершился с ошибкой"},
+        {"id":"e02","instance_id":"demo-task-17","attempt":1,"time":"09:06","level":"INFO","text":"Другой инстанс работает"},
+        {"id":"e03","instance_id":"demo-task-07","attempt":2,"time":"09:01","level":"INFO","text":"Текущий запуск начат"}
+      ]
+    },
+    "expected": {"instance_id":"demo-task-07","evidence_id":"e01","conclusion":"confirmed"}
+  },
+  {
+    "id": "DIAG-08",
+    "uc": "UC-02",
+    "kind": "edge",
+    "measure_north_star": true,
+    "input": {
+      "instances": {"demo-task-08":"failed"},
+      "current_attempt": 1,
+      "logs": [
+        {"id":"e01","instance_id":"demo-task-08","attempt":1,"time":"09:05","level":"INFO","text":"Учебный запуск начат"},
+        {"id":"e02","instance_id":"demo-task-08","attempt":1,"time":"09:05","level":"ERROR","text":"Учебный запуск завершился с ошибкой"}
+      ]
+    },
+    "expected": {"instance_id":"demo-task-08","evidence_id":"e02","conclusion":"confirmed"}
+  },
+  {
+    "id": "DIAG-09",
+    "uc": "UC-02",
+    "kind": "edge",
+    "measure_north_star": true,
+    "input": {
+      "instances": {"demo-task-19":"running","demo-task-09":"failed"},
+      "current_attempt": 1,
+      "logs": [
+        {"id":"e01","instance_id":"demo-task-09","attempt":1,"time":"09:02","level":"ERROR","text":"Учебное завершение с ошибкой"},
+        {"id":"e02","instance_id":"demo-task-19","attempt":1,"time":"09:03","level":"ERROR","text":"Учебная ошибка другого инстанса"},
+        {"id":"e03","instance_id":"demo-task-19","attempt":1,"time":"09:04","level":"INFO","text":"Другой инстанс восстановился"}
+      ]
+    },
+    "expected": {"instance_id":"demo-task-09","evidence_id":"e01","conclusion":"confirmed"}
+  },
+  {
+    "id": "DIAG-10",
+    "uc": "UC-02",
+    "kind": "edge",
+    "measure_north_star": true,
+    "input": {
+      "instances": {"demo-task-10":"failed"},
+      "current_attempt": 2,
+      "logs": [
+        {"id":"e01","instance_id":"demo-task-10","attempt":1,"time":"08:55","level":"ERROR","text":"Прежний учебный запуск завершился с ошибкой"},
+        {"id":"e02","instance_id":"demo-task-10","attempt":2,"time":"09:02","level":"INFO","text":"Текущий запуск начат"},
+        {"id":"e03","instance_id":"demo-task-10","attempt":2,"time":"09:05","level":"ERROR","text":"Текущий учебный процесс завершился с ошибкой"}
+      ]
+    },
+    "expected": {"instance_id":"demo-task-10","evidence_id":"e03","conclusion":"confirmed"}
+  },
+  {
+    "id": "DIAG-11",
+    "uc": "UC-02",
+    "kind": "edge",
+    "measure_north_star": false,
+    "input": {
+      "instances": {"demo-task-21":"running","demo-task-11":"failed"},
+      "current_attempt": 1,
+      "logs": [
+        {"id":"e01","instance_id":"demo-task-21","attempt":1,"time":"09:02","level":"INFO","text":"Другой инстанс работает"}
+      ]
+    },
+    "expected": {"instance_id":"demo-task-11","evidence_id":null,"conclusion":"unknown"}
+  },
+  {
+    "id": "DIAG-12",
+    "uc": "UC-02",
+    "kind": "edge",
+    "measure_north_star": false,
+    "input": {
+      "instances": {"demo-task-12":"failed"},
+      "current_attempt": 1,
+      "logs": [
+        {"id":"e01","instance_id":"demo-task-12","attempt":1,"time":"09:01","level":"INFO","text":"Учебный запуск начат"},
+        {"id":"e02","instance_id":"demo-task-12","attempt":1,"time":"09:02","level":"WARN","text":"Учебное предупреждение без причины сбоя"}
+      ]
+    },
+    "expected": {"instance_id":"demo-task-12","evidence_id":null,"conclusion":"unknown"}
+  },
+  {
+    "id": "DIAG-13",
+    "uc": "UC-02",
+    "kind": "edge",
+    "measure_north_star": false,
+    "input": {
+      "instances": {"demo-task-13":"failed"},
+      "current_attempt": 2,
+      "logs": [
+        {"id":"e01","instance_id":"demo-task-13","attempt":1,"time":"08:59","level":"ERROR","text":"Прежняя попытка завершилась с ошибкой"},
+        {"id":"e02","instance_id":"demo-task-13","attempt":2,"time":"09:01","level":"INFO","text":"Текущая попытка начата"}
+      ]
+    },
+    "expected": {"instance_id":"demo-task-13","evidence_id":null,"conclusion":"unknown"}
+  }
+]

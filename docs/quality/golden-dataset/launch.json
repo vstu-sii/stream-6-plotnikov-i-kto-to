@@ -1,0 +1,132 @@
+[
+  {
+    "id": "START-01",
+    "uc": "UC-01",
+    "kind": "normal",
+    "input": {
+      "target": "demo-task-01",
+      "instances": {"demo-task-01":"stopped"},
+      "runtime": "available",
+      "can_start": true,
+      "request_count": 1
+    },
+    "expected": {"instance_id":"demo-task-01","result":"started","status":"running","new_launches":1}
+  },
+  {
+    "id": "START-02",
+    "uc": "UC-01",
+    "kind": "normal",
+    "input": {
+      "target": "demo-task-02",
+      "instances": {"demo-task-01":"stopped","demo-task-02":"stopped"},
+      "runtime": "available",
+      "can_start": true,
+      "request_count": 1
+    },
+    "expected": {"instance_id":"demo-task-02","result":"started","status":"running","new_launches":1}
+  },
+  {
+    "id": "START-03",
+    "uc": "UC-01",
+    "kind": "normal",
+    "input": {
+      "target": "demo-task-03",
+      "instances": {"demo-task-03":"stopped","demo-task-04":"running"},
+      "runtime": "available",
+      "can_start": true,
+      "request_count": 1
+    },
+    "expected": {"instance_id":"demo-task-03","result":"started","status":"running","new_launches":1}
+  },
+  {
+    "id": "START-04",
+    "uc": "UC-01",
+    "kind": "normal",
+    "input": {
+      "target": "demo-task-04",
+      "instances": {"demo-task-02":"failed","demo-task-04":"stopped"},
+      "runtime": "available",
+      "can_start": true,
+      "request_count": 1
+    },
+    "expected": {"instance_id":"demo-task-04","result":"started","status":"running","new_launches":1}
+  },
+  {
+    "id": "START-05",
+    "uc": "UC-01",
+    "kind": "normal",
+    "input": {
+      "target": "demo-task-05",
+      "instances": {"demo-task-05-shadow":"stopped","demo-task-05":"stopped"},
+      "runtime": "available",
+      "can_start": true,
+      "request_count": 1
+    },
+    "expected": {"instance_id":"demo-task-05","result":"started","status":"running","new_launches":1}
+  },
+  {
+    "id": "START-06",
+    "uc": "UC-01",
+    "kind": "normal",
+    "input": {
+      "target": "demo-task-06",
+      "instances": {"demo-task-07":"running","demo-task-06":"stopped","demo-task-08":"running"},
+      "runtime": "available",
+      "can_start": true,
+      "request_count": 1
+    },
+    "expected": {"instance_id":"demo-task-06","result":"started","status":"running","new_launches":1}
+  },
+  {
+    "id": "START-07",
+    "uc": "UC-01",
+    "kind": "edge",
+    "input": {
+      "target": "demo-task-07",
+      "instances": {"demo-task-07":"stopped"},
+      "runtime": "rejects_start",
+      "can_start": true,
+      "request_count": 1
+    },
+    "expected": {"instance_id":"demo-task-07","result":"failed","status":"failed","new_launches":0}
+  },
+  {
+    "id": "START-08",
+    "uc": "UC-01",
+    "kind": "edge",
+    "input": {
+      "target": "demo-task-08",
+      "instances": {"demo-task-08":"stopped"},
+      "runtime": "available",
+      "can_start": false,
+      "request_count": 1
+    },
+    "expected": {"instance_id":"demo-task-08","result":"denied","status":"stopped","new_launches":0}
+  },
+  {
+    "id": "START-09",
+    "uc": "UC-01",
+    "kind": "edge",
+    "input": {
+      "target": "demo-task-09",
+      "instances": {"demo-task-90":"stopped"},
+      "runtime": "available",
+      "can_start": true,
+      "request_count": 1
+    },
+    "expected": {"instance_id":"demo-task-09","result":"not_found","status":null,"new_launches":0}
+  },
+  {
+    "id": "START-10",
+    "uc": "UC-01",
+    "kind": "edge",
+    "input": {
+      "target": "demo-task-10",
+      "instances": {"demo-task-10":"stopped"},
+      "runtime": "available",
+      "can_start": true,
+      "request_count": 2
+    },
+    "expected": {"instance_id":"demo-task-10","result":"started","status":"running","new_launches":1}
+  }
+]
